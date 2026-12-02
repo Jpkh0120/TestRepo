@@ -46,9 +46,9 @@ The system is implemented in Java using Spring Boot for the backend. Java was ch
 ## Project Structure
 
 ```
-/src/main/java/domain               — Core class implementations
-/src/main/java/creational_patterns  — All six creational design patterns
-/src/test/java/tests                — Unit tests for all patterns
+/src/main/java/za/ac/cput/domain               — Core class implementations
+/src/main/java/za/ac/cput/creational_patterns  — All six creational design patterns
+/src/test/java/za/ac/cput                      — Unit tests
 ```
 
 ---
