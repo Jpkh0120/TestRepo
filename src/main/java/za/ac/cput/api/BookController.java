@@ -114,4 +114,23 @@ public class BookController {
     public ResponseEntity<List<Book>> getBooksByGenre(@PathVariable String genre) {
         return ResponseEntity.ok(bookService.getBooksByGenre(genre));
     }
+    @GetMapping("/year/{year}")
+@Operation(summary = "Get books by year",
+    description = "Returns all books published in a given year")
+@ApiResponse(responseCode = "200",
+    description = "Successfully retrieved books by year")
+public ResponseEntity<List<Book>> getBooksByYear(
+        @PathVariable int year) {
+    return ResponseEntity.ok(bookService.getBooksByYear(year));
+}
+
+@GetMapping("/search")
+@Operation(summary = "Search books by title",
+    description = "Returns books whose title contains the text")
+@ApiResponse(responseCode = "200",
+    description = "Successfully searched books")
+public ResponseEntity<List<Book>> searchBooksByTitle(
+        @RequestParam String title) {
+    return ResponseEntity.ok(bookService.searchBooksByTitle(title));
+}
 }
