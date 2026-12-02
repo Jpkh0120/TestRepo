@@ -63,4 +63,17 @@ public class BookService {
     public List<Book> getBooksByGenre(String genre) {
         return bookRepository.findByGenre(genre);
     }
+    public List<Book> getBooksByYear(int year) {
+    return bookRepository.findAll().stream()
+            .filter(b -> b.getYearPublished() == year)
+            .toList();
+}
+
+public List<Book> searchBooksByTitle(String title) {
+    return bookRepository.findAll().stream()
+            .filter(b -> b.getTitle() != null
+                    && b.getTitle().toLowerCase()
+                    .contains(title.toLowerCase()))
+            .toList();
+}
 }
